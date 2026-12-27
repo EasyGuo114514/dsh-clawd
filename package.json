@@ -3,6 +3,25 @@
   "version": "0.1.0",
   "description": "Draws a small pixel Clawd on the message box of DeepSeek Harness and acts out what the agent is doing, with a wardrobe for him and his minis.",
   "license": "MIT",
+  "author": "Easy_Guo",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "clawd",
+    "pixel-art"
+  ],
+  "homepage": "https://github.com/EasyGuo114514/dsh-clawd#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EasyGuo114514/dsh-clawd.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EasyGuo114514/dsh-clawd/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
@@ -17,7 +36,8 @@
     "lib",
     "cordis.patch.yml",
     "locale",
-    "docs",
+    "docs/DETAIL*.md",
+    "docs/preview.svg",
     "icon.svg",
     "src",
     "scripts",
