@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Clawd",
+    "description": "Draws a small pixel Clawd on the top edge of the message box and acts out what the agent is doing: running commands, reading and editing files, browsing, subagents, replies, retries, compaction and errors. Click him and he waves; right-click him to open his wardrobe and dress him and his minis, with teams, sets, hats, clothes, accessories and favourites kept in this browser. He looks only at node kinds, statuses, retry and compaction flags, message sources and tool names, never at message text, reasoning text or tool arguments.",
+    "detail": "docs/DETAIL.md"
+  }
+}
