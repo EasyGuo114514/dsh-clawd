@@ -138,34 +138,6 @@ dsh web
 - **子智能体消息画成信件：** Harness 没有告诉快照某个 `send_message` 的目标名字对应哪只小 Clawd，因此发给子智能体的消息会画成寄给另一个会话的信，而不是纸飞机或电话。
 - **仅 Web 端：** 他注册在 Web 客户端的 `conversation.input.overlay` 插槽里，终端和无界面环境不会显示。
 
-## 使用须知
-
-- **他反应很快：** 当前动作收尾后会接上下一个状态，通常在约半秒内。
-- **窗口较窄** 时显示的小 Clawd 会变少；**启用“减弱动态效果”** 时他会保持静止。
-- 需要 Web 客户端带 `conversation.input.overlay` 插槽的 DeepSeek Harness；本版在 0.3.0-rc.5 上开发和验证。
-- **npm 注册表上暂时还没有这个包：** 目前请用上面的 `github:` 地址或本地目录安装。预编译的 `.tgz` 包附在 GitHub Releases；npm 发布仍待配置凭据。
-
-## 开发
-
-```sh
-npm install --no-save esbuild
-npm run build     # 生成 lib/client.js 和 lib/index.js
-npm test          # 20 项测试：活动映射、信件、衣柜图片、中文文案、存储、拖动判定和衣柜布局
-```
-
-| 文件 | 内容 |
-|---|---|
-| `src/client/index.tsx` | 注册到 `conversation.input.overlay` |
-| `src/client/Clawd.tsx` | 用单块画布按需逐帧绘制、处理点击和拖动、打开衣柜，并测量需要避让的 DSH 工具栏 |
-| `src/client/activity.ts` | 把会话和聊天快照转换成他演的动作 |
-| `src/client/Wardrobe.tsx` | 衣柜面板，使用页面自己的 React 和主题 token |
-| `src/client/wardrobe-view.ts` | 衣柜的图片、卡片和名称 |
-| `src/client/zh.ts` | 衣柜全部中文显示名；只改文字，不改引擎 id |
-| `src/client/placement.ts` | 拖动阈值、可见范围夹取、像素命中判定与衣柜布局 |
-| `src/client/closet.ts` | 穿戴、收藏和位置的本地存储 |
-| `src/engine/` | 从 busy-clawd 移植的动画引擎和衣柜数据 |
-| `src/index.js` | 打包结果的 Host 部分，不做任何事 |
-
 ## 许可
 
 代码使用 [MIT 许可](LICENSE)。该许可不覆盖 Clawd 角色形象或 Claude 标志，这些属于 Anthropic。原项目的版权与许可声明保留在仓库中；本项目是独立的衍生作品，不是 Anthropic、DeepSeek 或 busy-clawd 原作者的官方发行。

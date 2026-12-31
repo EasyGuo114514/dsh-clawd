@@ -138,34 +138,6 @@ He never reads message text, reasoning text, tool arguments or tool output. He o
 - **Subagent messages show as letters:** the Harness does not tell the snapshot which mini a `send_message` target name belongs to, so a message to an agent is drawn as a letter to another session rather than a paper plane or a call.
 - **Web only:** he is registered in the web client's `conversation.input.overlay` slot; the terminal and headless surfaces do not draw him.
 
-## Good to know
-
-- **He keeps up:** he finishes the movement he is in before the next thing, within about half a second.
-- **Narrow windows** show fewer minis, and **reduced motion** keeps him still.
-- He needs a DeepSeek Harness whose web client has the `conversation.input.overlay` slot; developed and tested on 0.3.0-rc.5.
-- **Not on npm yet:** install via the `github:` address or local checkout above. A prebuilt tarball is attached to GitHub Releases; npm registry publication is still pending credentials.
-
-## Development
-
-```
-npm install --no-save esbuild
-npm run build     # writes lib/client.js and lib/index.js
-npm test          # 20 tests: activity mapping, letters, wardrobe pictures, Chinese labels, store, drag rules and wardrobe layout
-```
-
-| File | What's in it |
-|---|---|
-| `src/client/index.tsx` | registers into `conversation.input.overlay` |
-| `src/client/Clawd.tsx` | paints one on-demand canvas, hears clicks and drags, opens the wardrobe, reserves dock space |
-| `src/client/activity.ts` | turns the session and chat snapshots into what he acts out |
-| `src/client/Wardrobe.tsx` | the wardrobe panel, in the page's own React and theme tokens |
-| `src/client/wardrobe-view.ts` | pictures, cards and names for the wardrobe |
-| `src/client/zh.ts` | display names for the Chinese wardrobe; engine ids stay untouched |
-| `src/client/placement.ts` | drag thresholds, clamping, painted-pixel hit testing and wardrobe layout |
-| `src/client/closet.ts` | local storage for outfits, favourites and position |
-| `src/engine/` | the animation engine and wardrobe data ported from busy-clawd |
-| `src/index.js` | the Host half of the bundle, which does nothing |
-
 ## Licence
 
 The code is [MIT](LICENSE). That does not cover the Clawd character or the Claude logo, which are Anthropic's. The original project's copyright and licence notices are kept in this repository. This is an independent derivative and not an official release by Anthropic, DeepSeek or the original busy-clawd author.
