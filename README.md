@@ -1,150 +1,171 @@
+[English](README.en.md) | **简体中文**
+
 # dsh-clawd
 
-A small pixel Clawd who stands on the top edge of the message box in the **DeepSeek Harness** web app and acts out what the agent is doing. Click him and he waves; right-click him and his wardrobe opens so you can dress him and his minis. Your colours, fonts and panels stay exactly as they are.
+一只像素 Clawd，站在 **DeepSeek Harness** Web 应用的消息输入框上沿，把智能体正在做的事演出来。点一下，他会挥手；按住他再横向拖，可以给他换个位置；右键他，会打开衣柜，可以给他和五只小 Clawd 换装。你的配色、字体和面板保持原样。
 
-![Clawd standing on the message box with his wardrobe open above it](docs/preview.svg)
+![Clawd 站在消息输入框上沿，衣柜在他上方打开](docs/preview.svg)
 
-<sub>His real size next to the message box. The pictures further down are enlarged.</sub>
+<sub>这是他放在真实输入框旁边的原始大小，后面的动图经过放大。</sub>
 
-> Fan-made. Not made, endorsed or supported by Anthropic or DeepSeek. Clawd and the Claude logo belong to Anthropic. The animation engine and wardrobe are ported from [samyin999/busy-clawd](https://github.com/samyin999/busy-clawd) (MIT).
+> 爱好者作品，并非 Anthropic 或 DeepSeek 制作、认可或提供支持。Clawd 和 Claude 标志归 Anthropic 所有。动画引擎和衣柜移植自 [samyin999/busy-clawd](https://github.com/samyin999/busy-clawd)（MIT 许可）。
 
-## Install
+## 安装
 
-You need DeepSeek Harness with the `dsh` command on your `PATH` (developed and verified against 0.3.0-rc.5). Pick one:
+需要已安装 DeepSeek Harness，并且 `dsh` 命令在 `PATH` 中（本版本在 0.3.0-rc.5 上开发和验证）。任选一种：
 
-```
-# from GitHub
+```sh
+# 从 GitHub 安装
 dsh plugin --profile web add github:EasyGuo114514/dsh-clawd
 
-# or from a checkout of this repository
+# 或者从本仓库的本地检出安装
 dsh plugin --profile web add ./dsh-clawd
 
 dsh web
 ```
 
-In the desktop app, open **Plugins** → **Add plugin** and enter the GitHub address `github:EasyGuo114514/dsh-clawd`, or the local directory.
+在桌面端打开 **插件 → 添加插件**，填 GitHub 地址 `github:EasyGuo114514/dsh-clawd`，或填本地目录。
 
-**To remove him:** `dsh plugin --profile web remove dsh-clawd`
+**卸载：** `dsh plugin --profile web remove dsh-clawd`
 
-`lib/` is committed on purpose: installing from git does not run a build, and pnpm does not run `prepare` for git dependencies by default, so the built client has to be in the tree.
+`lib/` 是特意提交到仓库的：从 git 安装不会执行构建，而 pnpm 默认也不会为 git 依赖运行 `prepare`，所以构建好的客户端必须随仓库一起提供。
 
-## While the agent works
+## 智能体干活的时候
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="docs/thinking.gif" alt="Clawd stands under a thought bubble"><br><b>Your message arrives</b><br>He thinks on his feet</td>
-<td align="center" width="33%"><img src="docs/command.gif" alt="Clawd hops from key to key on a giant keyboard in front of a terminal"><br><b>Running a command</b><br>A terminal</td>
-<td align="center" width="33%"><img src="docs/edit.gif" alt="A red line of code is swapped for a green one"><br><b>Editing a file</b><br>Red line out, green line in</td>
+<td align="center" width="33%"><img src="docs/thinking.gif" alt="Clawd 站在思考泡泡下面"><br><b>你的消息到了</b><br>他站着开始思考</td>
+<td align="center" width="33%"><img src="docs/command.gif" alt="Clawd 在终端前一块巨大的键盘上跳来跳去"><br><b>执行命令</b><br>一台终端</td>
+<td align="center" width="33%"><img src="docs/edit.gif" alt="一行红色代码被换成绿色代码"><br><b>编辑文件</b><br>红线出去，绿线进来</td>
 </tr>
 <tr>
-<td align="center"><img src="docs/read.gif" alt="A highlighted line moves down a page"><br><b>Reading or searching</b><br>A highlighted line</td>
-<td align="center"><img src="docs/web.gif" alt="A web page loads and scrolls"><br><b>Browsing the web</b><br>Pages loading</td>
-<td align="center"><img src="docs/thinking-again.gif" alt="Clawd sits at his desk under a thought bubble"><br><b>Thinking partway through</b><br>His work waits on the screen</td>
+<td align="center"><img src="docs/read.gif" alt="页面上一行高亮内容向下移动"><br><b>读取或搜索</b><br>一行高亮内容</td>
+<td align="center"><img src="docs/web.gif" alt="网页加载并滚动"><br><b>浏览网页</b><br>页面正在加载</td>
+<td align="center"><img src="docs/thinking-again.gif" alt="Clawd 坐在书桌前，头顶有思考泡泡"><br><b>中途继续思考</b><br>手头的工作停在屏幕上</td>
 </tr>
 <tr>
-<td align="center"><img src="docs/reply.gif" alt="Clawd types behind a laptop and a page fills with lines"><br><b>Writing a reply</b><br>A page filling up</td>
-<td align="center"><img src="docs/compact.gif" alt="Clawd hops on a soft laptop and squashes lines of text into one"><br><b>Compacting the conversation</b><br>Batch after batch, squashed flat</td>
-<td align="center"><img src="docs/done.gif" alt="Clawd leaves his desk, hops twice with a few sparks and smiles"><br><b>Finished</b><br>Two small hops</td>
+<td align="center"><img src="docs/reply.gif" alt="Clawd 在笔记本电脑后面打字，页面写满文字"><br><b>写回复</b><br>一页内容渐渐写满</td>
+<td align="center"><img src="docs/compact.gif" alt="Clawd 在软软的笔记本电脑上蹦跳，把一行行文字压成一行"><br><b>压缩上下文</b><br>一批接一批，压得扁扁的</td>
+<td align="center"><img src="docs/done.gif" alt="Clawd 离开书桌，蹦两下，冒出几点火花，露出笑容"><br><b>完成</b><br>开心地蹦两下</td>
 </tr>
 </table>
 
-Each response gets one of five computers at random, and he keeps it until the work is over, even if you interrupt.
+每轮回复会随机挑五台电脑中的一台，他会一直用到这轮工作结束，即使你中途打断也不换。
 
-## With subagents and other sessions
+## 有子智能体和其他会话时
 
 <table>
 <tr>
-<td align="center" width="50%"><img src="docs/agents.gif" alt="Three mini Clawds with laptops pop up, work, hop and leave"><br><b>Running subagents</b><br>A mini for each one, up to five</td>
-<td align="center" width="50%"><img src="docs/failed.gif" alt="A mini's laptop shows a red cross, it shrugs and ducks away"><br><b>A subagent fails</b><br>Its laptop gives out. If the session was stopped, the screen just goes dark</td>
+<td align="center" width="50%"><img src="docs/agents.gif" alt="三只抱着笔记本电脑的小 Clawd 出现、干活、蹦跳，然后离开"><br><b>运行子智能体</b><br>每个子智能体一只小 Clawd，最多五只</td>
+<td align="center" width="50%"><img src="docs/failed.gif" alt="一只小 Clawd 的笔记本上亮起红叉，它耸耸肩躲开"><br><b>子智能体失败</b><br>它的笔记本罢工了；如果是会话被停止，屏幕只会暗下去</td>
 </tr>
 <tr>
-<td align="center"><img src="docs/letter-out.gif" alt="Another small Clawd appears on the screen, takes a letter through the glass and reads it"><br><b>Sending a message</b><br>He hands over a letter and waits while it is read</td>
-<td align="center"><img src="docs/letter-in.gif" alt="A letter comes out through the screen, Clawd reads it, and the other one grins"><br><b>Hearing from another session</b><br>He reads it for as long as the agent does</td>
+<td align="center"><img src="docs/letter-out.gif" alt="另一只小 Clawd 出现在屏幕上，接过一封穿过玻璃的信并阅读"><br><b>发送消息</b><br>他递出一封信，等对方读完</td>
+<td align="center"><img src="docs/letter-in.gif" alt="一封信从屏幕里出来，Clawd 读完，对面的那只咧嘴笑了"><br><b>收到其他会话的消息</b><br>对方读多久，他就等多久</td>
 </tr>
 </table>
 
-## The rest of the time
+## 其余的时候
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="docs/idle.gif" alt="A butterfly visits Clawd"><br><b>Waiting for you</b><br>One of 24 small idles, every 40 seconds or so</td>
-<td align="center" width="33%"><img src="docs/asleep.gif" alt="Clawd sleeps standing up"><br><b>Five quiet minutes</b><br>He falls asleep</td>
-<td align="center" width="33%"><img src="docs/click.gif" alt="Clawd is clicked, smiles and waves"><br><b>You click him</b><br>A smile and a wave. The minis do it too</td>
+<td align="center" width="33%"><img src="docs/idle.gif" alt="一只蝴蝶飞到 Clawd 身边"><br><b>等你的时候</b><br>24 种小动作之一，大约每 40 秒来一次</td>
+<td align="center" width="33%"><img src="docs/asleep.gif" alt="Clawd 站着睡着了"><br><b>安静五分钟</b><br>他会站着睡着</td>
+<td align="center" width="33%"><img src="docs/click.gif" alt="Clawd 被点了一下，笑着挥手"><br><b>你点他一下</b><br>笑一笑，挥挥手。小 Clawd 也会跟着做</td>
 </tr>
 </table>
 
 <details>
-<summary><b>See all 24 idles</b></summary>
+<summary><b>查看全部 24 种小动作</b></summary>
 <br>
 
-![All 24 idles, each with its name](docs/idles.gif)
+![全部 24 种小动作，每一种都标了名字](docs/idles.gif)
 
 </details>
 
 <details>
-<summary><b>See the nine ways he turns up</b></summary>
+<summary><b>查看他出场亮相的九种方式</b></summary>
 <br>
 
-A different one each time a session opens, or he is switched on again. The lift, the sprout and the parcel are rare.
+每次打开会话或重新启用他时，会随机换一种亮相方式。坐电梯、发芽和拆包裹比较少见。
 
-![All nine arrivals, each with its name](docs/arrivals.gif)
+![全部九种出场亮相方式，每一种都标了名字](docs/arrivals.gif)
 
 </details>
 
-## The wardrobe
+## 给他挪个位置
 
-![Clawd and his five minis change from gentlemen into pirates, doctors, wizards, elves and bees](docs/wardrobe.gif)
+他默认站在输入框右端上方。想把他挪开时，**按住他的身体约 0.35 秒，再横向拖动超过 6px**，他才会跟着你走。
 
-**Right-click Clawd** and his wardrobe opens above the message box, to his left. **Escape**, the close button, or a click elsewhere closes it.
+- **不是一碰就动：** 普通点击、快速划过、按住后上下滚动、只按不拖，都不会移动他；按满之后竖向乱动也不会改位置。
+- **只沿输入框上沿移动：** 他只在当前输入框的宽度内左右移动，会自动停在可见范围内，不会跑出窗口。
+- **让开真正的控件：** 他脚下只有绘制出来的像素会接收鼠标事件，空白处和整块舞台都会让点击穿透；原生按钮、输入区和其他插件的控件永远优先。他在回复过程中会自动待在任务队列和输入框上方，绝不盖住“插话发送”等按钮；窗口缩小时也会自动让出空间。
+- **记得住：** 松手后的位置存在本浏览器里，刷新和重开仍在。换到更窄的窗口会自动夹回可见范围，换回宽窗口后保留你选的位置。
+- **想回原位：** 右键打开衣柜，点 **复位位置**。之后他会回到默认的右侧位置并跟随输入框宽度。
+- **点击和右键照旧：** 短按仍然是挥手，小 Clawd 也会挥；右键仍然打开衣柜。位置只影响 Clawd 所在的那一列，衣柜会跟着他走，并自动避开 DSH 顶栏、任务队列和输入框。
 
-- **Teams** dress all six of them at once: a pirate captain with his sailors, Dr Clawd with his nurses, a queen bee with her workers. There are 19.
-- **Sets** are one team member's whole outfit, for whoever you pick at the top.
-- **Hats, clothes and accessories:** about 120 of them, one of each kind at a time, for him or for any mini. Click something again to take it off.
-- **Favourites:** put a look together, press ☆ Save this look, and it is one click away. Press ★ to take it out again.
-- **Undress** him or the selected mini, or everyone at once.
+### 新会话与性能
 
-They keep it on in all your sessions, and after a restart: what everyone wears, the favourites and the last tab you looked at are kept in this browser (`localStorage`), and another tab picks a change up as you make it.
+- **新会话页面不会浮到标题上：** 他仍站在输入框上沿；避让只认输入区工具栏里真正可见的控件。欢迎标题、工作区选择器和 Clawd 自己的像素都不再被当成障碍物，所以他不会“越开关越往上漂”。
+- **动画只画在一块画布上：** 每个动画帧只更新一块 `<canvas>`，不再为每个像素创建或重绘 DOM 节点；画面没变化时连画布也不重绘。测量避让时的多次布局通知会合并到下一帧，静止或后台时降低活动频率，挥手和移动时才按帧刷新。
 
-## What he looks at
+## 衣柜
 
-He only ever looks at:
+![Clawd 和他的五只小 Clawd 从绅士变成海盗、医生、魔法师、精灵和蜜蜂](docs/wardrobe.gif)
 
-- the kind of a chat node or block (assistant step, tool call, retry, manual compaction, user message), the status of an assistant step, and whether a retry is in flight or a compaction has landed;
-- the **name** of a tool, whether it succeeded or failed, and whether a user message came from another session (`source.kind === 'agent-message'`).
+**右键 Clawd**，衣柜会在输入框上方、靠近他的位置打开。按 **Esc**、点右上角关闭按钮，或点面板外面都能关掉。普通会话里它会避开顶部栏、输入框和任务队列；在空间不足的新会话欢迎页或矮窗口里，会改为完整的视口对话框，保留足够高度并在面板内滚动，不会为了挤在输入框上方而把标签页压扁，也不会被 DSH 标题遮住。
 
-He never reads message text, reasoning text, tool arguments or tool output. He opens no files and makes no network requests. His drawings and the wardrobe pictures are generated in the page; React comes from the page's own module table. What he and his minis wear, the favourites, the last arrival and the last wardrobe tab are the only things stored, and only in this browser's `localStorage`; nothing leaves the machine.
+- **中文界面：** 标题、标签页、19 个团队名、套装、约 120 件帽子、衣服和配饰、按钮、空状态与无障碍标签全部是中文。保存的穿搭只用内部 id，改显示名称不会弄丢你已经穿上的东西或收藏。
+- **团队：** 一键给六只一起换装：海盗船长配水手、Clawd 医生配护士、蜜蜂女王配工蜂……一共 19 个团队。
+- **套装：** 某个团队成员的全套穿搭，可以只给顶部选中的那一位。
+- **帽子、衣服、配饰：** 一共约 120 件，每类同一时间穿一件，可以给他穿，也可以给任意一只小 Clawd 穿。再点一次已经穿上的那件就脱下来。
+- **收藏：** 搭好一套喜欢的造型，点 ☆ 保存这套穿搭，之后一键就能穿回来；点 ★ 可以移出收藏。
+- **脱装：** 可以给他或当前选中的小 Clawd 脱掉，也可以一键让所有 Clawd 全部脱掉。
+- **保存：** 穿戴、收藏和上次看到的标签页存在本浏览器的 `localStorage` 里，所有会话和重启后都还在；同一浏览器的另一个标签页改了，这边也会同步。
 
-## Limits
+## 他会看什么
 
-- **No background-command terminal and no out-of-usage nightcap:** the Harness client snapshots do not expose background shells or account usage windows, so those two scenes are not shown.
-- **Subagent messages show as letters:** the Harness does not tell the snapshot which mini a `send_message` target name belongs to, so a message to an agent is drawn as a letter to another session rather than a paper plane or a call.
-- **Web only:** he is registered in the web client's `conversation.input.overlay` slot; the terminal and headless surfaces do not draw him.
+他只看这些：
 
-## Good to know
+- 聊天节点或块的类型（助手步骤、工具调用、重试、手动压缩、用户消息）、助手步骤的状态、是否有重试正在进行、压缩是否已经落地；
+- **工具的名称**、执行成功还是失败，以及消息是否来自另一个会话（`source.kind === 'agent-message'`）。
 
-- **He keeps up:** he finishes the movement he is in before the next thing, within about half a second.
-- **Narrow windows** show fewer minis, and **reduced motion** keeps him still.
-- He needs a DeepSeek Harness whose web client has the `conversation.input.overlay` slot; developed and tested on 0.3.0-rc.5.
+他从不读取消息正文、推理文本、工具参数或工具输出，不打开文件，也不发起网络请求。画面和衣柜图片都在页面内现场生成，React 复用的是页面自己的模块表。唯一保存的东西是：他和每只小 Clawd 的穿戴、收藏的穿搭、你拖到的位置、上次出场方式和衣柜上次停留的标签页；这些只写进本浏览器的 `localStorage`，不会离开本机。
 
-## Development
+## 已知限制
 
-```
+- **没有后台命令终端，也没有额度用尽的睡帽：** Harness 客户端快照没有暴露后台 shell 或账户额度周期，所以不画这两个场景。
+- **子智能体消息画成信件：** Harness 没有告诉快照某个 `send_message` 的目标名字对应哪只小 Clawd，因此发给子智能体的消息会画成寄给另一个会话的信，而不是纸飞机或电话。
+- **仅 Web 端：** 他注册在 Web 客户端的 `conversation.input.overlay` 插槽里，终端和无界面环境不会显示。
+
+## 使用须知
+
+- **他反应很快：** 当前动作收尾后会接上下一个状态，通常在约半秒内。
+- **窗口较窄** 时显示的小 Clawd 会变少；**启用“减弱动态效果”** 时他会保持静止。
+- 需要 Web 客户端带 `conversation.input.overlay` 插槽的 DeepSeek Harness；本版在 0.3.0-rc.5 上开发和验证。
+- **npm 注册表上暂时还没有这个包：** 目前请用上面的 `github:` 地址或本地目录安装。预编译的 `.tgz` 包附在 GitHub Releases；npm 发布仍待配置凭据。
+
+## 开发
+
+```sh
 npm install --no-save esbuild
-npm run build     # writes lib/client.js and lib/index.js
-npm test          # 15 tests: activity mapping, letters, wardrobe pictures and store
+npm run build     # 生成 lib/client.js 和 lib/index.js
+npm test          # 20 项测试：活动映射、信件、衣柜图片、中文文案、存储、拖动判定和衣柜布局
 ```
 
-| File | What's in it |
+| 文件 | 内容 |
 |---|---|
-| `src/client/index.tsx` | registers into `conversation.input.overlay` |
-| `src/client/Clawd.tsx` | draws each frame, hears clicks, opens the wardrobe |
-| `src/client/activity.ts` | turns the session and chat snapshots into what he acts out |
-| `src/client/Wardrobe.tsx` | the wardrobe panel, in the page's own React and theme tokens |
-| `src/client/wardrobe-view.ts` | pictures, cards and names for the wardrobe |
-| `src/client/closet.ts` | what is worn and saved, kept in `localStorage` |
-| `src/engine/` | the animation engine and wardrobe data ported from busy-clawd |
-| `src/index.js` | the Host half of the bundle, which does nothing |
+| `src/client/index.tsx` | 注册到 `conversation.input.overlay` |
+| `src/client/Clawd.tsx` | 用单块画布按需逐帧绘制、处理点击和拖动、打开衣柜，并测量需要避让的 DSH 工具栏 |
+| `src/client/activity.ts` | 把会话和聊天快照转换成他演的动作 |
+| `src/client/Wardrobe.tsx` | 衣柜面板，使用页面自己的 React 和主题 token |
+| `src/client/wardrobe-view.ts` | 衣柜的图片、卡片和名称 |
+| `src/client/zh.ts` | 衣柜全部中文显示名；只改文字，不改引擎 id |
+| `src/client/placement.ts` | 拖动阈值、可见范围夹取、像素命中判定与衣柜布局 |
+| `src/client/closet.ts` | 穿戴、收藏和位置的本地存储 |
+| `src/engine/` | 从 busy-clawd 移植的动画引擎和衣柜数据 |
+| `src/index.js` | 打包结果的 Host 部分，不做任何事 |
 
-## Licence
+## 许可
 
-The code is [MIT](LICENSE). That does not cover the Clawd character or the Claude logo, which are Anthropic's.
+代码使用 [MIT 许可](LICENSE)。该许可不覆盖 Clawd 角色形象或 Claude 标志，这些属于 Anthropic。原项目的版权与许可声明保留在仓库中；本项目是独立的衍生作品，不是 Anthropic、DeepSeek 或 busy-clawd 原作者的官方发行。

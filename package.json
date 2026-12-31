@@ -1,6 +1,6 @@
 {
   "name": "dsh-clawd",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Draws a small pixel Clawd on the message box of DeepSeek Harness and acts out what the agent is doing, with a wardrobe for him and his minis.",
   "license": "MIT",
   "author": "Easy_Guo",
@@ -42,6 +42,7 @@
     "src",
     "scripts",
     "README.md",
+    "README.en.md",
     "LICENSE",
     "package.json"
   ],

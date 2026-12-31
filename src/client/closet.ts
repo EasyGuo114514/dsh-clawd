@@ -10,6 +10,7 @@ const OUTFIT_KEY = 'dsh-clawd:outfit'
 const FAVOURITES_KEY = 'dsh-clawd:favourites'
 const ARRIVAL_KEY = 'dsh-clawd:arrival'
 const WINDOW_KEY = 'dsh-clawd:window'
+const POSITION_KEY = 'dsh-clawd:right'
 
 export type Closet = { readonly outfit: Everyone; readonly favourites: readonly Everyone[] }
 
@@ -33,6 +34,13 @@ const write = (key: string, value: unknown): void => {
     storage()?.setItem(key, JSON.stringify(value))
   } catch {
     // A full or locked store only means it is not kept.
+  }
+}
+const erase = (key: string): void => {
+  try {
+    storage()?.removeItem(key)
+  } catch {
+    // Same as write: a locked store simply keeps no position.
   }
 }
 
@@ -89,6 +97,18 @@ export const savedView = <T>(fallback: T): T => {
   return kept !== null && typeof kept === 'object' ? { ...fallback, ...(kept as object) } : fallback
 }
 export const rememberView = (view: unknown): void => write(WINDOW_KEY, view)
+
+/** Where he was last dragged to, as CSS pixels from the overlay's right edge. */
+export const lastRight = (): number | undefined => {
+  const kept = read(POSITION_KEY)
+
+  return typeof kept === 'number' && Number.isFinite(kept) && kept >= 0 ? kept : undefined
+}
+export const rememberRight = (right: number): void => {
+  if (Number.isFinite(right) && right >= 0) write(POSITION_KEY, Math.round(right))
+}
+/** Back to the default inset: forgetting is what makes the reset survive a reload. */
+export const forgetRight = (): void => erase(POSITION_KEY)
 
 // Another tab or window of the same browser changed something: read it again.
 if (typeof window !== 'undefined') {

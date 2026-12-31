@@ -4,6 +4,7 @@ import { BLUE, body, CLAY, eyes, GOLD, GREEN, INK, LEFT, legs, paint, pick, r, R
 import type { Part } from '../engine/pixels'
 import { dress, sew, WARDROBE } from '../engine/wardrobe'
 import type { Everyone, Look, Shown } from '../types'
+import { zhCrew, zhItem } from './zh'
 
 /**
  * What his wardrobe shows: the whole team as it is now, and everything there is to put on, for all of them or for the
@@ -22,7 +23,7 @@ export const partsOf = (look: Look): { slot: Slot; id: string; name: string }[] 
     const id = look[slot] ?? ''
     const thing = Object.hasOwn(RACKS[slot], id) ? RACKS[slot][id] : undefined
 
-    return thing === undefined ? [] : [{ slot, id, name: thing.name }]
+    return thing === undefined ? [] : [{ slot, id, name: zhItem(slot, id, thing.name) }]
   })
 export const namesOf = (look: Look): string[] => partsOf(look).map(({ name }) => name)
 /** The same for two that are the same, whatever order they were put on in. */
@@ -33,7 +34,7 @@ export const NOTHING = idOf({})
 /** Who is being dressed: him, or the mini with this number, from 1. */
 export const lookOf = ({ him, minis }: Everyone, who: number): Look => (who === 0 ? him : (minis[who - 1] ?? {}))
 export const SEATS = [0, 1, 2, 3, 4, 5]
-export const titleOf = (who: number): string => (who === 0 ? 'Clawd' : `Mini ${who}`)
+export const titleOf = (who: number): string => (who === 0 ? 'Clawd' : `小 Clawd ${who}`)
 export const withLook = ({ him, minis }: Everyone, who: number, look: Look): Everyone => {
   const [a, b, c, d, e] = minis.map((one, i) => (i === who - 1 ? look : one))
 
@@ -174,17 +175,17 @@ export const photoOf = ({ him, minis }: Everyone, size: number): Picture =>
 // ---- What hangs in it ----
 
 export const TABS = [
-  ['favourites', 'Favourites'],
-  ['crews', 'Teams'],
-  ['sets', 'Sets'],
-  ['hat', 'Hats'],
-  ['clothes', 'Clothes'],
-  ['accessory', 'Accessories'],
+  ['favourites', '收藏'],
+  ['crews', '团队'],
+  ['sets', '套装'],
+  ['hat', '帽子'],
+  ['clothes', '衣服'],
+  ['accessory', '配饰'],
 ] as const
 export const PARTS = [
-  ['everyone', 'Everyone'],
-  ['him', 'Just Clawd'],
-  ['minis', 'Just the minis'],
+  ['everyone', '全员'],
+  ['him', '仅 Clawd'],
+  ['minis', '仅小 Clawd'],
 ] as const
 
 export type Card = { key: string; name: string; isOn: boolean; picture: Picture; wear: (now: Everyone) => Everyone }
@@ -196,13 +197,17 @@ const crewCard = (key: string, name: string, crew: Everyone, now: Everyone, part
   wear: before => ({ him: part === 'minis' ? before.him : crew.him, minis: part === 'him' ? before.minis : crew.minis }),
 })
 /** What a saved look is called: the crew it is, or else what he has on. */
-export const nameOf = (everyone: Everyone): string =>
-  Object.values(CREWS).find(crew => idOfAll(crew) === idOfAll(everyone))?.name ?? (namesOf(everyone.him).slice(0, 2).join(', ') || 'Just the minis')
+export const nameOf = (everyone: Everyone): string => {
+  const crew = Object.entries(CREWS).find(([, one]) => idOfAll(one) === idOfAll(everyone))
+
+  return crew === undefined ? namesOf(everyone.him).slice(0, 2).join('、') || '仅小 Clawd' : zhCrew(crew[0], crew[1].name)
+}
 /** Every different look in the crews for him or for a mini. A crew whose minis aren't all alike has its number on each. */
 const setsFor = (who: number): { key: string; name: string; look: Look }[] => {
   const seen = new Set<string>()
 
-  return Object.entries(CREWS).flatMap(([id, { name, him, minis }]) => {
+  return Object.entries(CREWS).flatMap(([id, { name: english, him, minis }]) => {
+    const name = zhCrew(id, english)
     const looks = (who === 0 ? [him] : minis).filter(look => !seen.has(idOf(look)) && seen.add(idOf(look)))
 
     return looks.map((look, i) => ({ key: `set-${id}-${i}`, name: looks.length > 1 ? `${name} ${i + 1}` : name, look }))
@@ -210,7 +215,7 @@ const setsFor = (who: number): { key: string; name: string; look: Look }[] => {
 }
 export const cardsOf = (now: Everyone, favourites: readonly Everyone[], { tab, who, part }: Shown, photoSize: number): Card[] => {
   if (tab === 'favourites') return favourites.map(one => crewCard(`saved-${idOfAll(one)}`, nameOf(one), one, now, part, photoSize))
-  if (tab === 'crews') return Object.entries(CREWS).map(([id, crew]) => crewCard(`crew-${id}`, crew.name, crew, now, part, photoSize))
+  if (tab === 'crews') return Object.entries(CREWS).map(([id, crew]) => crewCard(`crew-${id}`, zhCrew(id, crew.name), crew, now, part, photoSize))
   const look = lookOf(now, who)
   if (tab === 'sets')
     return setsFor(who).map(({ key, name, look: set }) => ({
@@ -223,7 +228,7 @@ export const cardsOf = (now: Everyone, favourites: readonly Everyone[], { tab, w
 
   return Object.entries(RACKS[tab]).map(([id, { name }]) => ({
     key: `${tab}-${id}`,
-    name,
+    name: zhItem(tab, id, name),
     isOn: look[tab] === id,
     picture: alone(who, { [tab]: id }, tab === 'hat' ? HEAD : REST, CARD_SIZE),
     wear: before => withLook(before, who, withThis(lookOf(before, who), tab, id)),
